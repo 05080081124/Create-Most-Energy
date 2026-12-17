@@ -14,7 +14,7 @@ One more pair of crushing wheels and every shaft in your factory stops. You know
 
 I wanted to bring back a feeling I remember from HBM's Nuclear Tech Mod. You're halfway down a mineshaft when you remember moving a pump before you left. Did you hook it back up?
 
-<p align="center"><a href="https://05080081124.github.io/Create-Most-Energy/"><strong>Project website ↗</strong></a> &nbsp; · &nbsp; <a href="https://05080081124.github.io/Create-Most-Energy/#models">Explore in 3D ↗</a> &nbsp; · &nbsp; Discord · invite unavailable</p>
+<p align="center"><a href="https://05080081124.github.io/Create-Most-Energy/"><strong>Project website ↗</strong></a> &nbsp; · &nbsp; <a href="https://05080081124.github.io/Create-Most-Energy/#models">Explore in 3D ↗</a> &nbsp; · &nbsp; <a href="https://discord.gg/hCv9AFt2Sn">Discord ↗</a></p>
 
 ## Compatibility
 
