@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="favicon.png"><title>CME • Редактор</title>
+<link rel="stylesheet" href="site.css">
+<style>
+main{max-width:1040px;margin:40px auto;padding:0 20px}h2{margin:30px 0 20px}article{border-top:1px solid #404143;padding:18px 0}textarea,input{font:15px/1.5 manrope,sans-serif;padding:10px;display:block;width:100%;border:1px solid #555658;background:#26282a;border-radius:4px;resize:vertical;color:#f0eeeb}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+label{font-weight:bold;font-size:13px}.actions{display:flex;gap:10px;position:sticky;top:0;padding:12px 0;background:var(--paper);z-index:1;flex-wrap:wrap}.actions .btn{height:40px}article button{float:right;color:#ff9457;margin:0 0 5px 12px}article label{display:block;clear:both}article>label input{max-width:300px}
+@media(max-width:720px){.row{grid-template-columns:1fr}.actions{position:static}}
+</style>
+<main><a href="./index.html" class="brand"><img src="logo.png" width="36" alt="">CREATE: MOST ENERGY</a>
+<h2>Редактор сайта</h2><p>Поля идут в порядке EN, RU, UA. Пустой перевод заменяется английским текстом. Скачай файл и замени им content.js в папке сайта. До замены файла посетители изменений не увидят.</p>
+<div class="actions"><button class="btn hot" id="save">Скачать content.js</button><button class="btn soft" id="add">+ Патч</button><button class="btn soft" id="plan">+ План</button></div>
+<div id="fields"></div></main><script src="content.js"></script>
+<script>
+const host=document.querySelector('#fields');
+function el(parent,type,text){let a=document.createElement(type);a.textContent=text||'';parent.append(a);return a}
+function input(parent,label,obj,k,lines=1){
+ const a=el(el(parent,'label',label),lines===1?'input':'textarea');
+ if(lines>1)a.rows=lines;a.value=obj[k];a.oninput=()=>obj[k]=a.value;
+}
+function row(p,values,caption,lines){let r=el(p,'div');r.className='row';['EN','RU','UA'].forEach((l,i)=>input(r,caption+' · '+l,values,i,lines))}
+function render(){
+ host.replaceChildren();
+ for(let [title,items] of [['Патчи',content.posts],['Планы',content.plans]]){
+ el(host,'h2',title).id=title;
+ items.forEach((post,i)=>{
+ const box=el(host,'article');
+ el(box,'button','Удалить').onclick=()=>{if(confirm('Убрать запись из черновика?')){items.splice(i,1);render()}};
+ if(i)el(box,'button','↑ Выше').onclick=()=>{items.splice(i-1,0,...items.splice(i,1));render()};
+ if(Array.isArray(post))row(box,post,'План',3);
+ else{input(box,'Версия без v',post,'version');row(box,post.title,'Заголовок',2);row(box,post.body,'Описание',5)}
+ })}
+ el(host,'h2','Общие настройки');
+ for(const [k,t] of Object.entries({game:'Игра',loader:'Загрузчик',repository:'Ссылка на GitHub'}))input(host,t,content,k);
+ for(const [k,t] of Object.entries({lead:'Приветствие',what:'Заголовок',intro:'Краткое описание',story:'Полное описание · разделяйте абзацы пустой строкой',private:'Подпись под ссылкой'}))row(host,content[k],t,k==="story"?18:4);
+}
+function empty(){return ['','','']}
+document.querySelector('#add').onclick=()=>{content.posts.unshift({version:'',title:empty(),body:empty()});render();document.getElementById('Патчи').scrollIntoView()};
+document.querySelector('#plan').onclick=()=>{content.plans.unshift(empty());render();document.getElementById('Планы').scrollIntoView()};
+document.querySelector('#save').onclick=()=>{
+ if(!/^https:\/\/github\.com\//.test(content.repository))return alert('Укажи ссылку на GitHub');
+ if(content.posts.some(p=>!p.version||!p.title[0]||!p.body[0])||content.plans.some(p=>!p[0]))return alert('Заполни версию и английский текст в каждой записи.');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['const content = '+JSON.stringify(content,null,2)+';\n'],{type:'text/javascript'}));link.download='content.js';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+};render();
+</script></html>

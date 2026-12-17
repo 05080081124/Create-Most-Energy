@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create: Most Energy</title><meta name="description" content="Build a nuclear power station in Minecraft with Create: Most Energy. Rotate the models and read the development log.">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css">
+<link rel="preload" href="hero.webp" as="image">
+</head><body id="top">
+<header><div class="wrap bar">
+<a href="#top" class="brand"><img src="logo.png" width="36" alt="">CREATE: MOST ENERGY</a>
+<nav id="nav"><a href="#about" data-i="about"></a><a href="#models" data-i="models"></a><a href="#patches" data-i="patches"></a><a href="#roadmap" data-i="road"></a></nav>
+<div class="tools"><label class="language"><i data-icon="globe"></i><select aria-label="Language" id="lang"><option value="en">EN</option><option value="ru">RU</option><option value="uk">UA</option></select><i data-icon="down"></i></label>
+<a class="git" aria-label="GitHub" data-repo><i data-icon="github"></i><span>GitHub</span><i data-icon="out"></i></a>
+<button id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button></div>
+</div></header>
+<main>
+<section class="hero"><div class="landscape"></div><div class="wrap">
+<div class="meta"><b></b><span id="game"></span><s></s><span id="loader"></span></div>
+<h1>Create:<br>Most <span>Energy</span></h1>
+<p data-i="lead"></p>
+<div class="buttons"><a class="btn hot" href="#models"><i data-icon="cube"></i><span data-i="explore"></span></a><a class="btn soft" href="#patches"><i data-icon="log"></i><span data-i="patches"></span></a></div>
+</div></section>
+<section id="about" class="wrap section about"><div><div class="eyebrow" data-i="about"></div><h2 data-i="what"></h2><p data-i="intro"></p>
+<div id="story" hidden></div>
+<button id="read" aria-expanded="false" aria-controls="story"><span id="excerpt" aria-hidden="true"></span><span class="read-label"><span id="readText"></span><i data-icon="down"></i></span></button></div>
+<div id="flow"></div></section>
+<section id="models" class="wrap section"><div class="eyebrow" data-i="models"></div><h2 data-i="gallery"></h2>
+<div class="viewer"><div class="stage"><div id="stamp"></div><button id="expand"><i data-icon="expand"></i></button><div class="shadow"></div><canvas tabindex="0"></canvas><span id="status">•••</span>
+<div class="hint"><i data-icon="drag"></i><span data-i="drag"></span></div><div class="controls"><button id="minus">−</button><button id="plus">+</button><button id="reset"><i data-icon="reset"></i></button></div></div>
+<aside><div id="tabs"></div><p id="detail"></p><div id="crane" hidden><label><span data-i="bridge"></span><input type="range" id="bridge" min="-4" max="4" value="0" step="0.125"></label><label><span data-i="carriage"></span><input type="range" id="carriage" min="-1" max="1" value="0" step="0.125"></label><label><span data-i="hook"></span><input type="range" id="hook" min="0" max="8" value="0" step="0.125"></label></div></aside></div>
+</section>
+<section id="patches" class="wrap section split"><div><div class="eyebrow" data-i="patches"></div><h2 data-i="updates"></h2></div><div id="posts"></div></section>
+<section id="roadmap" class="wrap section split"><div><div class="eyebrow" data-i="road"></div><h2 data-i="next"></h2></div><div id="plans"></div></section>
+</main>
+<footer><div class="wrap"><div><div class="eyebrow">GITHUB</div><h2 data-i="repo"></h2><p data-i="private"></p></div><a class="btn hot" data-repo><i data-icon="github"></i><span data-i="open"></span><i data-icon="out"></i></a></div><div class="wrap end"><span>Create: Most Energy · CME</span><a href="#top" data-i="back"></a></div></footer>
+<script src="content.js"></script><script src="viewer.js"></script><script src="site.js"></script>
+</body></html>
