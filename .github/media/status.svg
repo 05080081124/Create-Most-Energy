@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 48" width="620" height="48" role="img">
+  <!-- Change the class on the group below to cooking, beta, updating, complete or sleep. -->
+  <style>
+    text {font:600 16px Verdana, sans-serif;fill:#b8bdc4;text-anchor:middle}
+    .option rect {fill:none}
+    .cooking #cooking rect,.beta #beta rect,.updating #updating rect,.complete #complete rect,.sleep #sleep rect {fill:#ff812e}
+    .cooking #cooking text,.beta #beta text,.updating #updating text,.complete #complete text,.sleep #sleep text {fill:#151616}
+  </style>
+  <rect width="620" height="48" rx="10" fill="#191c20"/>
+  <g class="cooking">
+    <g class="option" id="cooking"><rect x="5" y="5" width="116" height="38" rx="6"/><text x="63" y="30">Cooking</text></g>
+    <g class="option" id="beta"><rect x="126" y="5" width="122" height="38" rx="6"/><text x="187" y="30">Beta-test</text></g>
+    <g class="option" id="updating"><rect x="253" y="5" width="124" height="38" rx="6"/><text x="315" y="30">Updating</text></g>
+    <g class="option" id="complete"><rect x="382" y="5" width="128" height="38" rx="6"/><text x="446" y="30">Complete</text></g>
+    <g class="option" id="sleep"><rect x="515" y="5" width="100" height="38" rx="6"/><text x="565" y="30">Sleep</text></g>
+  </g>
+</svg>
