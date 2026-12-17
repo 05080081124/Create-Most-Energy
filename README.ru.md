@@ -14,7 +14,7 @@
 
 Мне хотелось вернуть то чувство, которое я помню по HBM's Nuclear Tech Mod. Вы уже глубоко в шахте и вдруг вспоминаете, что перед уходом переставили насос. А подключить его обратно не забыли?
 
-<p align="center"><a href="https://05080081124.github.io/Create-Most-Energy/"><strong>Сайт мода ↗</strong></a> &nbsp; · &nbsp; <a href="https://05080081124.github.io/Create-Most-Energy/#models">Смотреть в 3D ↗</a> &nbsp; · &nbsp; Discord · ссылка пока недоступна</p>
+<p align="center"><a href="https://05080081124.github.io/Create-Most-Energy/"><strong>Сайт мода ↗</strong></a> &nbsp; · &nbsp; <a href="https://05080081124.github.io/Create-Most-Energy/#models">Смотреть в 3D ↗</a> &nbsp; · &nbsp; <a href="https://discord.gg/hCv9AFt2Sn">Discord ↗</a></p>
 
 ## Совместимость
 
