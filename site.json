@@ -201,7 +201,7 @@
       "icon": "thumbs/4.png"
     }
   ],
-  "revision": 8,
+  "revision": 9,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
@@ -216,6 +216,47 @@
         "Вал тепер може обертати генератор. До турбіни можна під’єднати турбогенератор, а до нього підвести кабель через силовий роз’єм."
       ],
       "hidden": false
+    },
+    "[\"2026-12-17\",\"VVER roof\"]": {
+      "date": "2026-12-17",
+      "title": [
+        "VVER roof",
+        "Крышка ВВЭР",
+        "Кришка ВВЕР"
+      ],
+      "body": [
+        "Removed the two extra layers above the VVER lid.",
+        "Убраны два лишних яруса над крышкой ВВЭР.",
+        "Прибрано два зайві яруси над кришкою ВВЕР."
+      ],
+      "hidden": true
+    },
+    "[\"2026-12-17\",\"Crane lighting\"]": {
+      "date": "2026-12-17",
+      "title": [
+        "Crane lighting",
+        "Подсветка захвата",
+        "Підсвічування захвата"
+      ],
+      "body": [
+        "A light on the crane grab makes it easier to see where the hoist is positioned.",
+        "У захвата крана появилась подсветка. Теперь его легче заметить над реактором.",
+        "Захват крана отримав підсвічування. Тепер його легше помітити над реактором."
+      ],
+      "hidden": true
+    },
+    "[\"2026-12-18\",\"Battery storage\"]": {
+      "date": "2026-12-18",
+      "title": [
+        "Battery storage",
+        "Накопление энергии",
+        "Накопичення енергії"
+      ],
+      "body": [
+        "Store power in a battery or combine five batteries into a battery bank. Engineer’s goggles show the charge and the power flowing through the connectors.",
+        "Теперь энергию можно выводить в резервное хранение для тех. обслуживание реактора. Подключите аккумулятор/парк батарей к энерго-соединителю, а его к крану.",
+        "Енергію можна зберігати в одному акумуляторі або зібрати парк із п’яти. В окулярах інженера видно рівень заряду й потужність на роз’ємах."
+      ]
     }
   },
   "journalMode": "auto"
