@@ -46,7 +46,8 @@ function select(i){
 function journal(){
  const host=$('#posts'),open=new Set([...host.querySelectorAll('details[open]')].map(d=>d.dataset.key));
  const first=!host.children.length;host.replaceChildren();
- const posts=[...content.posts.filter(p=>p.pin),...feed,...content.posts.filter(p=>!p.pin)];
+ const automatic=(content.journalMode==='manual'?[]:feed).map(p=>{const key=JSON.stringify([p.date,p.title[0]]);return content.journalOverrides?.[key]||p}).filter(p=>!p.hidden);
+ const posts=[...content.posts.filter(p=>p.pin),...automatic,...content.posts.filter(p=>!p.pin)];
  const limit=archiveOpen?posts.length:5;
  posts.slice(0,limit).forEach((p,i)=>{
   const d=el(host,'details');d.dataset.key=p.date||p.version;d.dataset.key+='-'+i;d.open=first?i===0:open.has(d.dataset.key);
@@ -75,7 +76,7 @@ $('#read').onclick=()=>{
 function translate(){
  renderStory();
  document.documentElement.lang=$('#lang').value=langs[language];
- document.querySelectorAll('[data-i]').forEach(n=>n.textContent=tr(labels[n.dataset.i]||content[n.dataset.i]));
+ document.querySelectorAll('[data-i]').forEach(n=>n.textContent=tr(content.sectionLabels?.[n.dataset.i]||labels[n.dataset.i]||content[n.dataset.i]));
  for(const k of ['plus','minus','reset','expand']){const b=$('#'+k);b.title=tr(labels[k]);b.setAttribute('aria-label',b.title)}
  for(const id of ['flow','tabs','plans'])$('#'+id).replaceChildren();
  content.flow.forEach(({icon,name},i)=>{if(i)el($('#flow'),'b','→');const item=el($('#flow'),'div');const img=el(item,'img');img.src=picture(icon);img.alt='';el(item,'span',tr(name))});
