@@ -201,7 +201,7 @@
       "icon": "thumbs/4.png"
     }
   ],
-  "revision": 7,
+  "revision": 8,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
@@ -218,5 +218,5 @@
       "hidden": false
     }
   },
-  "journalMode": "manual"
+  "journalMode": "auto"
 }
