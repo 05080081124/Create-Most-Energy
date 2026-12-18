@@ -103,9 +103,9 @@
     }
   ],
   "private": [
-    "Follow Create: Most Energy on GitHub.",
-    "Следи за разработкой Create: Most Energy на GitHub.",
-    "Стеж за розробкою Create: Most Energy на GitHub."
+    "Follow Create: Most Energy on GitHub. And you can following the cooking mod in discord server.",
+    "Следи за разработкой Create: Most Energy на GitHub.\nА так-же в нашем Discord сервере",
+    "Стеж за розробкою Create: Most Energy на GitHub. Також ви можете слiдкувати за новинами моду у нашому Discord серверi"
   ],
   "flow": [
     {
@@ -154,8 +154,8 @@
         "В корпусе 5 × 7 × 5 помещается девять топливных сборок высотой по пять блоков.",
         "У корпусі 5 × 7 × 5 вміщується дев’ять паливних збірок заввишки по п’ять блоків."
       ],
-      "icon": "thumbs/0.png",
-      "hidden": true
+      "icon": "thumbs/3.png",
+      "hidden": false
     },
     {
       "id": 1,
@@ -214,5 +214,5 @@
       "icon": "thumbs/4.png"
     }
   ],
-  "revision": 3
+  "revision": 4
 }
