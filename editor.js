@@ -82,7 +82,18 @@ function render(){
   });
  }else{
   const list=data[current];
-  if(current==='posts')make(fields,'p','Автоматические записи хранятся отдельно. Новые ручные патчи можно закрепить над ними.');
+  if(current==='posts'){
+   const mode=make(make(fields,'label','Режим журнала'),'select');
+   for(const [v,t] of [['auto','Автоматические + ручные записи'],['manual','Только ручные записи']]){const o=make(mode,'option',t);o.value=v}
+   mode.value=data.journalMode||'auto';mode.onchange=()=>change(()=>data.journalMode=mode.value);
+   const defaults={patches:['Patch notes','Патчи','Патчі'],updates:['Development log','Журнал изменений','Журнал змін']};
+   for(const [k,title] of [['patches','Название раздела / меню'],['updates','Главный заголовок журнала']]){
+    const item=data.sectionLabels?.[k]||defaults[k];
+    const a=make(make(fields,'label',title),'input');a.value=item[lang];
+    a.oninput=()=>change(()=>{data.sectionLabels??={};data.sectionLabels[k]??=structuredClone(defaults[k]);data.sectionLabels[k][lang]=a.value},false,a);
+   }
+   make(fields,'p','Ручные записи доступны в обоих режимах. Изменения импортированных записей сохраняются отдельно от автоматического журнала.');
+  }
   const add=btn(fields,({plans:'+ План',posts:'+ Патч',flow:'+ Шаг'})[current],()=>{
    change(()=>list.unshift(current==='posts'?{version:'',title:empty(),body:empty(),pin:true}:current==='plans'?{name:empty(),done:false}:{name:empty(),icon:'raw_uranium.png'}));fields.scrollTop=0
   },'hot');
@@ -97,7 +108,18 @@ function render(){
     if(current==='flow')icons(box,item);else check(box,'Выполнено',item,'done');
    }
   });
-  if(current==='posts'){make(fields,'h3','Из репозитория');for(const p of api.log)make(fields,'p',p.date+' · '+p.title[lang])}
+  if(current==='posts'){
+   make(fields,'h3','Из репозитория');
+   for(const p of api.log){
+    const key=JSON.stringify([p.date,p.title[0]]), item=data.journalOverrides?.[key]||p;
+    const box=make(fields,'article');make(box,'small',p.date);
+    const edit=(label,prop,lines)=>{const a=make(make(box,'label',label),lines===1?'input':'textarea');if(lines>1)a.rows=lines;a.value=item[prop][lang]||'';a.oninput=()=>change(()=>{data.journalOverrides??={};data.journalOverrides[key]??=structuredClone(p);data.journalOverrides[key][prop][lang]=a.value},false,a)};
+    edit('Заголовок','title',1);edit('Описание','body',4);
+    const lab=make(box,'label'),ch=make(lab,'input');ch.type='checkbox';ch.checked=!!item.hidden;lab.append(' Скрыть запись');
+    ch.onchange=()=>change(()=>{data.journalOverrides??={};data.journalOverrides[key]??=structuredClone(p);data.journalOverrides[key].hidden=ch.checked});
+    btn(box,'Вернуть исходную запись',()=>change(()=>{if(data.journalOverrides)delete data.journalOverrides[key]}));
+   }
+  }
  }
  fields.scrollTop=y;
 }
@@ -130,6 +152,7 @@ function payload(){
  next.revision++;
  const translations=[next.lead,next.story,next.intro,next.what,next.private,...next.flow.map(x=>x.name),...next.gallery.flatMap(x=>[x.name,x.detail]),...next.posts.flatMap(x=>[x.title,x.body]),...next.plans.map(x=>x.name)];
  if(translations.some(t=>!t.some(v=>v.trim()))||next.posts.some(p=>!p.version.trim()))throw Error('Заполни пустые записи или удали их.');
+ if(Object.values(next.sectionLabels||{}).some(t=>!t.some(v=>v.trim()))||Object.values(next.journalOverrides||{}).some(p=>!p.title.some(v=>v.trim())||!p.body.some(v=>v.trim())))throw Error('Заполни заголовок и описание журнала.');
  const value=JSON.stringify(next,null,2)+'\n';
  if(new Blob([value]).size>950000)throw Error('Превышен лимит редактора 950 КБ. Уменьши размер иконок или текстур.');
  return value
