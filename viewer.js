@@ -54,7 +54,7 @@ async function showModel(i){
   if(id!==token)return;scene=next;resetView();message.hidden=true;view.style.opacity=1;
  }catch(e){console.error(e);message.textContent='3D / '+e.message}
 }
-function resetView(){if(model===4){for(const input of document.querySelectorAll("#crane input"))input.value=0;scene=cache[4]=build(4)}yaw=[2.48,2.48,2.21,2.53,2.38][model];pitch=[.39,.52,.39,.34,.51][model];zoom=1;queue()}
+function resetView(){if(model===4){for(const input of document.querySelectorAll("#crane input"))input.value=0;scene=cache[4]=build(4)}yaw=[2.48,2.48,2.21,2.53,2.38][model];pitch=[.39,.52,.39,.34,.51][model];zoom=1;const preset=content.gallery.find(m=>m.id===model)?.camera;if(preset)[yaw,pitch,zoom]=preset;queue()}
 function queue(){cancelAnimationFrame(request);request=requestAnimationFrame(draw)}
 function draw(){
  if(!scene||!view.clientWidth)return;
