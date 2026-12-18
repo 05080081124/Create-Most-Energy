@@ -216,3 +216,5 @@ aside{padding:9px}#detail{padding:13px 5px 8px}
 @media(max-width:860px){#tabs{grid-template-columns:repeat(var(--count,5),minmax(0,1fr))}}
 @media(max-width:680px){.tools{gap:10px}.tools .git{border:0;padding:0}.brand{font-size:15px}.brand img{width:29px}.bar{width:94%}.language i:first-child{display:none}.language select{padding-left:0}#flow div:nth-of-type(4) img{width:44px}#flow img[src="thumbs/2.png"]{width:57px!important}.end{flex-wrap:wrap;gap:12px!important}#flow div{min-width:42px}.socials .btn{padding:0 10px}}
 @media(max-width:360px){.brand{font-size:13px}.tools{gap:7px}}
+
+footer .repo-heading{color:#f59a45}
