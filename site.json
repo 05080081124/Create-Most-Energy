@@ -26,6 +26,30 @@
   "plans": [
     {
       "name": [
+        "Overhauling the balance of the energy production logic",
+        "Переработка баланса логики выработки энергии",
+        "Переробка балансу логіки вироблення енергії"
+      ],
+      "done": false
+    },
+    {
+      "name": [
+        "Make protection against radiation; protective suits, medications.",
+        "Сделать защиту от радиации; защитные костюмы, препараты.",
+        "Зробити захист від радіації; захисні костюми, препарати."
+      ],
+      "done": false
+    },
+    {
+      "name": [
+        "Adding a new item: TVEL Container",
+        "Добавление нового предмета: Контейнер для ТвЭлов",
+        "Додавання нового предмета: Контейнер для Твелів"
+      ],
+      "done": false
+    },
+    {
+      "name": [
         "Redesign of the main control panel",
         "Редизайн БЩУ",
         "Редизайн БЩУ"
@@ -177,7 +201,7 @@
       "icon": "thumbs/4.png"
     }
   ],
-  "revision": 6,
+  "revision": 7,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
