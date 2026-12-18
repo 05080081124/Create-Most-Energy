@@ -75,7 +75,7 @@ $('#read').onclick=()=>{
 function translate(){
  renderStory();
  document.documentElement.lang=$('#lang').value=langs[language];
- document.querySelectorAll('[data-i]').forEach(n=>n.textContent=tr(content[n.dataset.i]||labels[n.dataset.i]));
+ document.querySelectorAll('[data-i]').forEach(n=>n.textContent=tr(labels[n.dataset.i]||content[n.dataset.i]));
  for(const k of ['plus','minus','reset','expand']){const b=$('#'+k);b.title=tr(labels[k]);b.setAttribute('aria-label',b.title)}
  for(const id of ['flow','tabs','plans'])$('#'+id).replaceChildren();
  content.flow.forEach(({icon,name},i)=>{if(i)el($('#flow'),'b','→');const item=el($('#flow'),'div');const img=el(item,'img');img.src=picture(icon);img.alt='';el(item,'span',tr(name))});
