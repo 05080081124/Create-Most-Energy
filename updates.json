@@ -1,6 +1,11 @@
 {
-  "through": "2026-12-19T02:37:48Z",
+  "through": "2026-12-19T02:57:54Z",
   "entries": [
+    {
+      "date": "2026-12-19",
+      "title": ["Fuel handling crane", "Кран перегрузки ТВЭЛов", "Кран перевантаження ТВЕЛів"],
+      "body": ["The terminal now shows when the crane loses power and whether the hook is carrying a fuel assembly. Before restarting the reactor after maintenance, unload the hook and raise it fully.", "Теперь на терминале видно, когда у крана пропало питание и есть ли на крюке топливная сборка. Перед запуском реактора после обслуживания освободите крюк и поднимите его до упора.", "Тепер на терміналі видно, коли кран втратив живлення й чи є на гаку паливна збірка. Перед запуском реактора після обслуговування звільніть гак і підніміть його до упору."]
+    },
     {
       "date": "2026-12-19",
       "title": ["Reactor control desk", "Пульт управления реактором", "Пульт керування реактором"],
