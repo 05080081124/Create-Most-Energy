@@ -62,7 +62,7 @@
         "Редизайн ТвЭл-ов",
         "Редизайн ТВС"
       ],
-      "done": false
+      "done": true
     },
     {
       "name": [
@@ -201,7 +201,7 @@
       "icon": "thumbs/4.png"
     }
   ],
-  "revision": 11,
+  "revision": 12,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
