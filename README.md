@@ -22,7 +22,7 @@ I wanted to bring back a feeling I remember from HBM's Nuclear Tech Mod. You're 
 | --- | --- |
 | Minecraft | Java Edition `1.21.1` |
 | Minecraft License / Free | For licensed Java Edition. Support for third-party launchers is unconfirmed. |
-| [NeoForge](https://neoforged.net/) | `21.1.233` for Minecraft 1.21.1 |
+| [NeoForge](https://neoforged.net/) | `21.1.265` for Minecraft 1.21.1 |
 | [Create](https://modrinth.com/mod/create) | Built with `6.0.10-280` |
 | [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) | Optional. Running the two mods together still needs testing. |
 | Java | `21` |
