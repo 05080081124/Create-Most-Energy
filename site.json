@@ -246,9 +246,9 @@
         "Контейнер для ТВЕЛ"
       ],
       "detail": [
-        "The closed empty cask, built from the current Blockbench model and its source texture.",
-        "Пустой закрытый контейнер по актуальной модели Blockbench и исходной текстуре.",
-        "Порожній закритий контейнер за актуальною моделлю Blockbench та оригінальною текстурою."
+        "TVEL container using the latest Blockbench model and source texture.",
+        "Контейнер для ТВС по обновлённой модели Blockbench и исходной текстуре.",
+        "Контейнер для ТВС за оновленою моделлю Blockbench та оригінальною текстурою."
       ],
       "icon": "thumbs/7.png",
       "camera": [
@@ -303,9 +303,9 @@
         "Костюм хімзахисту P3"
       ],
       "detail": [
-        "P3 hazmat suit and gas mask mounted on an armor stand, with two original filters displayed beside it.",
-        "Костюм химзащиты P3 с противогазом на стойке для брони; рядом выставлены два оригинальных фильтра.",
-        "Костюм хімзахисту P3 з протигазом на стійці для броні; поруч розміщені два оригінальні фільтри."
+        "P3 hazmat armor with its respirator and filters attached to the suit.",
+        "Костюм химзащиты P3 с противогазом и фильтрами на самой броне.",
+        "Костюм хімзахисту P3 з протигазом і фільтрами на самій броні."
       ],
       "icon": "thumbs/10.png",
       "camera": [
@@ -313,9 +313,28 @@
         0.27,
         1
       ]
+    },
+    {
+      "id": 11,
+      "name": [
+        "Blast door",
+        "Гермодверь",
+        "Гермодвері"
+      ],
+      "detail": [
+        "Armored blast door with its locking wheel and bolts.",
+        "Бронированная гермодверь с запорным колесом и болтами.",
+        "Броньовані гермодвері із запірним колесом і болтами."
+      ],
+      "icon": "thumbs/11.png",
+      "camera": [
+        2.45,
+        0.28,
+        1
+      ]
     }
   ],
-  "revision": 14,
+  "revision": 15,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
