@@ -198,7 +198,13 @@
         "Переместите мост и тележку, затем опустите крюком крана ТВЭЛ ВВЭР.",
         "Перемістіть міст і візок, а потім опустіть гаком крана ТВЕЛ ВВЕР."
       ],
-      "icon": "thumbs/4.png"
+      "icon": "thumbs/4.png",
+      "hidden": true,
+      "camera": [
+        0.15,
+        0.2,
+        1.1
+      ]
     },
     {
       "id": 5,
@@ -260,9 +266,9 @@
     {
       "id": 8,
       "name": [
-        "VVER fuel assembly V4",
-        "Топливная сборка ВВЭР V4",
-        "Паливна збірка ВВЕР V4"
+        "VVER fuel assembly",
+        "Топливная сборка ВВЭР",
+        "Паливна збірка ВВЕР"
       ],
       "detail": [
         "A five-block fuel assembly made from the VVER V4 bottom, middle and top models.",
@@ -279,9 +285,9 @@
     {
       "id": 9,
       "name": [
-        "RBMK fuel assembly V4",
-        "Топливная сборка РБМК V4",
-        "Паливна збірка РБМК V4"
+        "RBMK fuel assembly",
+        "Топливная сборка РБМК",
+        "Паливна збірка РБМК"
       ],
       "detail": [
         "A five-block fuel assembly made from the RBMK V4 bottom, middle and top models.",
@@ -334,7 +340,7 @@
       ]
     }
   ],
-  "revision": 18,
+  "revision": 22,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",

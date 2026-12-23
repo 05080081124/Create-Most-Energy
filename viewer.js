@@ -48,7 +48,7 @@ const message=document.querySelector('#status');
 async function showModel(i){
  model=i;let id=++token;scene=null;message.hidden=false;view.style.opacity=0;
  try{
-  source??=await fetch('models.json?v=17').then(r=>r.json());
+  source??=await fetch('models.json?v=20').then(r=>r.json());
   const next=cache[i]??=build(i);
   await Promise.all([...next.use].map(async n=>{maps[n]??=await texture(n)}));
   if(id!==token)return;scene=next;resetView();message.hidden=true;view.style.opacity=1;
