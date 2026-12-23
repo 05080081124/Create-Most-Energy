@@ -2,7 +2,7 @@
 // Render only when the camera changes, including on machines without WebGL.
 const view=document.querySelector('canvas'),ctx=view.getContext('2d');
 let source,scene,model=0,yaw,pitch,zoom,request,drag,token=0;
-const maps=[],cache=[],colors={_light:[185,186,181],_stone:[143,145,142],_dark:[81,84,85]};
+const maps=[],cache=[],colors={_light:[185,186,181],_stone:[143,145,142],_dark:[81,84,85],p3_stand:[81,84,85]};
 const positions=['110 010 100','011 111 001','111 110 101','010 011 000','010 110 011','001 101 000'].map(a=>a.split(' ').map(b=>[...b].map(Number)));
 function rotate(v,axis,a,o){
  const i=(axis+1)%3,j=(axis+2)%3,c=Math.cos(a),s=Math.sin(a),x=v[i]-o[i],y=v[j]-o[j];
@@ -15,7 +15,7 @@ function build(index){
   if(index===4 && !['beam','_light','_dark'].includes(name)){
     z+=travel;
     if(!['beam_yell','track'].includes(name))x+=lateral;
-    if(name==='winch'||name==='winch_part'||name.startsWith('tvel_'))y-=lower;
+    if(name==='winch'||name==='winch_part'||name==='winch_hook'||name.startsWith('tvel_'))y-=lower;
     if(name==='winch')sy+=lower/2;
   }
   for(const [from,to,r,sides] of source.models[name]){
@@ -39,7 +39,7 @@ function build(index){
  return {faces,use,w,h,d};
 }
 async function texture(i){
- const img=new Image();img.src='atlas/'+source.textures[i]+'.webp';await img.decode();
+ const file=source.textures[i],img=new Image();img.src='atlas/'+(/\.(?:png|webp)$/i.test(file)?file:file+'.webp');await img.decode();
  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
  const g=c.getContext('2d');g.drawImage(img,0,0);
  return {data:g.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};
@@ -54,7 +54,7 @@ async function showModel(i){
   if(id!==token)return;scene=next;resetView();message.hidden=true;view.style.opacity=1;
  }catch(e){console.error(e);message.textContent='3D / '+e.message}
 }
-function resetView(){if(model===4){for(const input of document.querySelectorAll("#crane input"))input.value=0;scene=cache[4]=build(4)}yaw=[2.48,2.48,2.21,2.53,2.38][model];pitch=[.39,.52,.39,.34,.51][model];zoom=1;const preset=content.gallery.find(m=>m.id===model)?.camera;if(preset)[yaw,pitch,zoom]=preset;queue()}
+function resetView(){if(model===4){for(const input of document.querySelectorAll("#crane input"))input.value=0;scene=cache[4]=build(4)}const cameras=[[2.48,.39],[2.48,.52],[2.21,.39],[2.53,.34],[2.38,.51]];[yaw,pitch]=cameras[model]||[2.4,.42];zoom=1;const preset=content.gallery.find(m=>m.id===model)?.camera;if(preset)[yaw,pitch,zoom]=preset;queue()}
 function queue(){cancelAnimationFrame(request);request=requestAnimationFrame(draw)}
 function draw(){
  if(!scene||!view.clientWidth)return;

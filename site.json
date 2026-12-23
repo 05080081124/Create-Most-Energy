@@ -194,14 +194,128 @@
         "Завантажувальний кран"
       ],
       "detail": [
-        "Move the bridge and trolley, then lower the fuel assembly.",
-        "Перемести мост и тележку, затем опусти сборку.",
-        "Перемісти міст і візок, потім опусти збірку."
+        "Move the bridge and trolley, then lower the current crane hook and fuel assembly.",
+        "Переместите мост и тележку, затем опустите крюк крана и ТВЭЛ.",
+        "Перемістіть міст і візок, а потім опустіть гак крана й ТВЕЛ."
       ],
       "icon": "thumbs/4.png"
+    },
+    {
+      "id": 5,
+      "name": [
+        "Turbine generator",
+        "Турбогенератор",
+        "Турбогенератор"
+      ],
+      "detail": [
+        "A shaft-driven generator transfers turbine power to Create's electrical network.",
+        "Генератор с приводом от вала передаёт энергию турбины в электрическую сеть Create.",
+        "Генератор із приводом від вала передає енергію турбіни в електричну мережу Create."
+      ],
+      "icon": "thumbs/5.png",
+      "camera": [
+        2.35,
+        0.36,
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "name": [
+        "Power retranslator",
+        "Ретранслятор энергии",
+        "Ретранслятор енергії"
+      ],
+      "detail": [
+        "A three-block relay assembly with its original casing, connectors and glass details.",
+        "Трёхблочный узел с исходным корпусом, разъёмами и стеклянными деталями.",
+        "Триблоковий вузол з оригінальним корпусом, роз’ємами та скляними деталями."
+      ],
+      "icon": "thumbs/6.png",
+      "camera": [
+        2.4,
+        0.38,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "name": [
+        "TVEL container",
+        "Контейнер для ТВС",
+        "Контейнер для ТВЕЛ"
+      ],
+      "detail": [
+        "The closed empty cask, built from the current Blockbench model and its source texture.",
+        "Пустой закрытый контейнер по актуальной модели Blockbench и исходной текстуре.",
+        "Порожній закритий контейнер за актуальною моделлю Blockbench та оригінальною текстурою."
+      ],
+      "icon": "thumbs/7.png",
+      "camera": [
+        2.45,
+        0.2,
+        1
+      ]
+    },
+    {
+      "id": 8,
+      "name": [
+        "VVER fuel assembly V4",
+        "Топливная сборка ВВЭР V4",
+        "Паливна збірка ВВЕР V4"
+      ],
+      "detail": [
+        "A five-block fuel assembly made from the VVER V4 bottom, middle and top models.",
+        "Пятиблочная топливная сборка из нижней, средней и верхней моделей ВВЭР V4.",
+        "П'ятиблокова паливна збірка з нижньої, середньої та верхньої моделей ВВЕР V4."
+      ],
+      "icon": "thumbs/8.png",
+      "camera": [
+        2.45,
+        0.42,
+        1
+      ]
+    },
+    {
+      "id": 9,
+      "name": [
+        "RBMK fuel assembly V4",
+        "Топливная сборка РБМК V4",
+        "Паливна збірка РБМК V4"
+      ],
+      "detail": [
+        "A five-block fuel assembly made from the RBMK V4 bottom, middle and top models.",
+        "Пятиблочная топливная сборка из нижней, средней и верхней моделей РБМК V4.",
+        "П'ятиблокова паливна збірка з нижньої, середньої та верхньої моделей РБМК V4."
+      ],
+      "icon": "thumbs/9.png",
+      "camera": [
+        2.45,
+        0.42,
+        1
+      ]
+    },
+    {
+      "id": 10,
+      "name": [
+        "P3 hazmat suit",
+        "Костюм химзащиты P3",
+        "Костюм хімзахисту P3"
+      ],
+      "detail": [
+        "The P3 outer-armor model with its gas mask, plus two original filters on a display stand.",
+        "Модель внешней брони P3 с противогазом и двумя оригинальными фильтрами на стойке.",
+        "Модель зовнішньої броні P3 з протигазом і двома оригінальними фільтрами на стійці."
+      ],
+      "icon": "thumbs/10.png",
+      "camera": [
+        0.75,
+        0.27,
+        1
+      ]
     }
   ],
-  "revision": 13,
+  "revision": 14,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
