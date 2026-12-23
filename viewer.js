@@ -2,7 +2,7 @@
 // Render only when the camera changes, including on machines without WebGL.
 const view=document.querySelector('canvas'),ctx=view.getContext('2d');
 let source,scene,model=0,yaw,pitch,zoom,request,drag,token=0;
-const maps=[],cache=[],colors={_light:[185,186,181],_stone:[143,145,142],_dark:[81,84,85],p3_stand:[81,84,85]};
+const maps=[],cache=[],colors={_light:[185,186,181],_stone:[143,145,142],_dark:[81,84,85],p3_stand:[137,102,64]};
 const positions=['110 010 100','011 111 001','111 110 101','010 011 000','010 110 011','001 101 000'].map(a=>a.split(' ').map(b=>[...b].map(Number)));
 function rotate(v,axis,a,o){
  const i=(axis+1)%3,j=(axis+2)%3,c=Math.cos(a),s=Math.sin(a),x=v[i]-o[i],y=v[j]-o[j];
