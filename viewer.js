@@ -15,7 +15,7 @@ function build(index){
   if(index===4 && !['beam','_light','_dark'].includes(name)){
     z+=travel;
     if(!['beam_yell','track'].includes(name))x+=lateral;
-    if(name==='winch'||name==='winch_part'||name==='winch_hook'||name.startsWith('tvel_'))y-=lower;
+    if(name==='winch'||name==='winch_part'||name==='winch_hook'||name.startsWith('tvel_')||name==='vvr_tvels')y-=lower;
     if(name==='winch')sy+=lower/2;
   }
   for(const [from,to,r,sides] of source.models[name]){
@@ -48,7 +48,7 @@ const message=document.querySelector('#status');
 async function showModel(i){
  model=i;let id=++token;scene=null;message.hidden=false;view.style.opacity=0;
  try{
-  source??=await fetch('models.json').then(r=>r.json());
+  source??=await fetch('models.json?v=17').then(r=>r.json());
   const next=cache[i]??=build(i);
   await Promise.all([...next.use].map(async n=>{maps[n]??=await texture(n)}));
   if(id!==token)return;scene=next;resetView();message.hidden=true;view.style.opacity=1;

@@ -30,7 +30,10 @@ const labels={
  plus:['Zoom in','Приблизить','Наблизити'],minus:['Zoom out','Отдалить','Віддалити'],reset:['Reset view','Сбросить вид','Скинути вигляд'],
 }; 
 const visible=()=>content.gallery.filter(m=>!m.hidden);
-const picture=src=>/^(?:data:image\/(?:png|jpeg|webp);base64,|(?:thumbs\/\d+|raw_uranium|uranium_fuel_rod)\.png$)/.test(src)?src:'raw_uranium.png';
+const picture=src=>{
+ if(!/^(?:data:image\/(?:png|jpeg|webp);base64,|(?:thumbs\/\d+|raw_uranium|uranium_fuel_rod)\.png$)/.test(src))return'raw_uranium.png';
+ return src.startsWith('thumbs/')?`${src}?v=${content.revision}`:src;
+};
 const langs=['en','ru','uk'];let language=0;
 try{language=Math.max(0,langs.indexOf(localStorage.cmeLang))}catch{}
 const tr=a=>a[language]||a.find(v=>v.trim())||"";

@@ -194,9 +194,9 @@
         "Завантажувальний кран"
       ],
       "detail": [
-        "Move the bridge and trolley, then lower the current crane hook and fuel assembly.",
-        "Переместите мост и тележку, затем опустите крюк крана и ТВЭЛ.",
-        "Перемістіть міст і візок, а потім опустіть гак крана й ТВЕЛ."
+        "Move the bridge and trolley, then lower the VVER fuel assembly with the crane hook.",
+        "Переместите мост и тележку, затем опустите крюком крана ТВЭЛ ВВЭР.",
+        "Перемістіть міст і візок, а потім опустіть гаком крана ТВЕЛ ВВЕР."
       ],
       "icon": "thumbs/4.png"
     },
@@ -334,7 +334,7 @@
       ]
     }
   ],
-  "revision": 15,
+  "revision": 18,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
