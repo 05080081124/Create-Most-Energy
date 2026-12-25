@@ -26,67 +26,51 @@
   "plans": [
     {
       "name": [
-        "Overhauling the balance of the energy production logic",
-        "Переработка баланса логики выработки энергии",
-        "Переробка балансу логіки вироблення енергії"
+        "Test release of the mod.",
+        "Тестовый релиз мода.",
+        "Тестовий реліз мода."
       ],
-      "done": true
+      "done": false
     },
     {
       "name": [
-        "Make protection against radiation; protective suits, medications.",
-        "Сделать защиту от радиации; защитные костюмы, препараты.",
-        "Зробити захист від радіації; захисні костюми, препарати."
+        "Video materials for Public Testing.",
+        "Видеоматериалы для Public Testing.",
+        "Відеоматеріали для публічного тестування."
       ],
-      "done": true
+      "done": false
     },
     {
       "name": [
-        "Adding a new item: TVEL Container",
-        "Добавление нового предмета: Контейнер для ТвЭлов",
-        "Додавання нового предмета: Контейнер для Твелів"
+        "Preparation of the public test.",
+        "Подготовка публичного теста.",
+        "Підготовка публічного тесту."
       ],
-      "done": true
+      "done": false
     },
     {
       "name": [
-        "Redesign of the main control panel",
-        "Редизайн БЩУ",
-        "Редизайн БЩУ"
+        "Stability check in survival mode.",
+        "Проверка стабильности.",
+        "Перевірка стабільності в режимі виживання."
       ],
-      "done": true
+      "done": false
     },
     {
       "name": [
-        "Redesign TvEls",
-        "Редизайн ТвЭл-ов",
-        "Редизайн ТВС"
+        "Balance and progression.",
+        "Баланс и прогрессия.",
+        "Баланс і прогрес."
       ],
-      "done": true
+      "done": false
     },
     {
       "name": [
-        "Refine the power system/subsystem",
-        "Доработать систему/подсистему электро-энергии",
-        "Доопрацювати систему живлення/підсистему"
+        "Completing crafting.",
+        "Завершение крафтов.\n",
+        "Завершення крафту."
       ],
-      "done": true
-    },
-    {
-      "name": [
-        "Correcting the balance of power systems",
-        "Исправление баланса энерго-систем",
-        "Виправлення балансу енергосистем"
-      ],
-      "done": true
-    },
-    {
-      "name": [
-        "Refine crane movement and align the rail sections",
-        "Доработать движение крана и стыки рельсов",
-        "Доопрацювати рух крана та стики рейок"
-      ],
-      "done": true
+      "done": false
     }
   ],
   "private": [
@@ -342,7 +326,7 @@
       ]
     }
   ],
-  "revision": 23,
+  "revision": 24,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
