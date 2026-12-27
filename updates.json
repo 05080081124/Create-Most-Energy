@@ -1,6 +1,32 @@
 {
-  "through": "2026-12-27T03:19:02Z",
+  "through": "2026-12-27T03:50:37Z",
   "entries": [
+    {
+      "date": "2026-12-27",
+      "title": [
+        "Power pipes and pipe hubs",
+        "Энергетические трубы и коллекторы",
+        "Енергетичні труби й колектори"
+      ],
+      "body": [
+        "Use power pipes and a pipe hub to supply a geothermal station with water and lava from Create tanks. The same network can carry steam back to a tank and supply water to a hydrogen cell.",
+        "Через энергетические трубы и коллектор можно подавать воду и лаву из баков Create на геотермальную станцию. По той же сети можно отводить пар в бак и подавать воду в водородную ячейку.",
+        "Через енергетичні труби й колектор можна подавати воду та лаву з баків Create на геотермальну станцію. Цією ж мережею можна відводити пару в бак і подавати воду до водневої комірки."
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": [
+        "Moving around machinery",
+        "Проходы у оборудования",
+        "Проходи біля обладнання"
+      ],
+      "body": [
+        "The collision shapes of the transformer and turbine generator now follow their casings more closely, leaving more room to walk past.",
+        "Границы столкновения трансформатора и турбогенератора теперь точнее повторяют форму корпусов. Рядом с ними осталось больше места для прохода.",
+        "Межі зіткнення трансформатора й турбогенератора тепер точніше повторюють форму корпусів. Поруч із ними стало більше місця для проходу."
+      ]
+    },
     {
       "date": "2026-12-27",
       "title": [
