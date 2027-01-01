@@ -1,6 +1,19 @@
 {
-  "through": "2027-01-01T07:21:32Z",
+  "through": "2027-01-01T08:28:08Z",
   "entries": [
+    {
+      "date": "2027-01-01",
+      "title": [
+        "Ponder in the pause menu",
+        "Ponder в меню паузы",
+        "Ponder у меню паузи"
+      ],
+      "body": [
+        "Press Esc, click the dynamo icon and select Ponder. Choose a block to watch its tutorial. Topics include natural energy, extraction and steam, power grids and reactors.",
+        "Нажмите Esc, затем значок динамо-машины и выберите Ponder. Нажмите на блок, чтобы посмотреть обучающую сцену. Темы разделены на четыре группы — природная энергия, добыча и пар, электросети и реакторы.",
+        "Натисніть Esc, потім значок динамо-машини й виберіть Ponder. Натисніть на блок, щоб переглянути навчальну сцену. Теми поділено на чотири групи — природна енергія, видобуток і пара, електромережі та реактори."
+      ]
+    },
     {
       "date": "2027-01-01",
       "title": [
