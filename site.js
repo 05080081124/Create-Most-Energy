@@ -26,12 +26,13 @@ const labels={
  explore:['Explore models','Смотреть модели','Переглянути моделі'],gallery:['Inside the plant','Оборудование АЭС','Обладнання АЕС'],
  updates:['Development log','Журнал изменений','Журнал змін'],next:["What’s next",'Что дальше','Що далі'],
  repo:['Mod repository','Репозиторий мода','Репозиторій мода'],open:['Open repository','Открыть репозиторий','Відкрити репозиторій'],back:['Back to top ↑','Наверх ↑','Нагору ↑'],
- drag:['Drag to rotate','Потяни, чтобы вращать','Потягни, щоб обертати'],
+ drag:['Drag to change view','Потяни для смены ракурса','Потягни для зміни ракурсу'],
+ previewNote:['24 pre-rendered views · © Create: Most Energy','24 готовых ракурса · © Create: Most Energy','24 готові ракурси · © Create: Most Energy'],
  plus:['Zoom in','Приблизить','Наблизити'],minus:['Zoom out','Отдалить','Віддалити'],reset:['Reset view','Сбросить вид','Скинути вигляд'],
 }; 
 const visible=()=>content.gallery.filter(m=>!m.hidden);
 const picture=src=>{
- if(!/^(?:data:image\/(?:png|jpeg|webp);base64,|(?:thumbs\/\d+|raw_uranium|uranium_fuel_rod)\.png$)/.test(src))return'raw_uranium.png';
+ if(!/^(?:data:image\/(?:png|jpeg|webp);base64,|(?:thumbs\/(?:\d+|gas|ore|dynamo|flywheel|geothermal|solar|hydro|thermo)|raw_uranium|uranium_fuel_rod)\.png$)/.test(src))return'raw_uranium.png';
  return src.startsWith('thumbs/')?`${src}?v=${content.revision}`:src;
 };
 const langs=['en','ru','uk'];let language=0;
@@ -40,7 +41,7 @@ const tr=a=>a[language]||a.find(v=>v.trim())||"";
 function el(parent,tag,str){const a=document.createElement(tag);a.textContent=str||'';parent.append(a);return a}
 function select(i){
  const list=visible(),m=list.find(m=>m.id===i)||list[0];i=m.id;
- $('#crane').hidden=i!==4;
+ 
  [...$('#tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',list[j].id===i));
  $('#stamp').textContent=String(list.indexOf(m)+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
  $('#detail').textContent=tr(m.detail);view.setAttribute('aria-label',tr(m.name)+' · '+tr(labels.drag));

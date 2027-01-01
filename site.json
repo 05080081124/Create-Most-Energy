@@ -3,9 +3,9 @@
   "loader": "NeoForge",
   "repository": "https://github.com/05080081124/Create-Most-Energy",
   "lead": [
-    "Build a nuclear power plant in Minecraft. Run your Create factory on steam from a VVER or an RBMK.",
-    "Постройте АЭС в Minecraft. Подайте пар от ВВЭР или РБМК на турбину и запустите фабрику в Create.",
-    "Побудуйте АЕС у Minecraft. Подайте пару від ВВЕР чи РБМК на турбіну й запустіть фабрику в Create."
+    "Build power stations in Minecraft. Harness nuclear, hydroelectric, geothermal and natural gas energy for your Create factory.",
+    "Стройте электростанции в Minecraft. Используйте атомную, гидро-, геотермальную и газовую энергию для своей фабрики Create.",
+    "Будуйте електростанції в Minecraft. Використовуйте атомну, гідро-, геотермальну й газову енергію для своєї фабрики Create."
   ],
   "what": [
     "When the factory stalls",
@@ -114,219 +114,127 @@
   ],
   "gallery": [
     {
-      "id": 0,
+      "id": 20,
       "name": [
-        "VVER reactor",
-        "Реактор ВВЭР",
-        "Реактор ВВЕР"
+        "Gas extractor",
+        "Газодобывающий экстрактор",
+        "Газовидобувний екстрактор"
       ],
       "detail": [
-        "The 5 × 7 × 5 casing surrounds a core with space for nine fuel assemblies. Each assembly is five blocks tall.",
-        "В корпусе 5 × 7 × 5 помещается девять топливных сборок высотой по пять блоков.",
-        "У корпусі 5 × 7 × 5 вміщується дев’ять паливних збірок заввишки по п’ять блоків."
+        "A full-size drilling installation for extracting natural gas. Connect it to the power network and route gas to storage.",
+        "Промышленная буровая установка для добычи природного газа. Подключите питание и отведите газ в резервуар.",
+        "Промислова бурова установка для видобутку природного газу. Підключіть живлення та відведіть газ у резервуар."
       ],
-      "icon": "thumbs/0.png",
+      "icon": "thumbs/gas.png",
       "hidden": false
     },
     {
-      "id": 1,
+      "id": 21,
       "name": [
-        "RBMK reactor",
-        "Реактор РБМК",
-        "Реактор РБМК"
+        "Ore extractor",
+        "Рудный экстрактор",
+        "Рудний екстрактор"
       ],
       "detail": [
-        "Watch the roof in game. When steam builds up inside, individual panels lift and drop.",
-        "Следи за крышкой в игре. Когда внутри скапливается пар, отдельные плиты поднимаются и опускаются.",
-        "Стеж за кришкою в грі. Коли всередині накопичується пара, окремі плити підіймаються й опускаються."
+        "An industrial mining installation with a mechanical drilling assembly and an output for collected resources.",
+        "Промышленная добывающая установка с буровым механизмом и выводом добытых ресурсов.",
+        "Промислова видобувна установка з буровим механізмом і виведенням видобутих ресурсів."
       ],
-      "icon": "thumbs/1.png",
+      "icon": "thumbs/ore.png",
       "hidden": false
     },
     {
-      "id": 2,
+      "id": 22,
       "name": [
-        "Steam turbine",
-        "Паровая турбина",
-        "Парова турбіна"
+        "Dynamo",
+        "Динамомашина",
+        "Динамомашина"
       ],
       "detail": [
-        "Steam spins the output shaft at up to 256 RPM. Connect it to a Create gearbox to drive your machines.",
-        "Пар раскручивает вал до 256 об/мин. Подключи редуктор Create, чтобы передать вращение механизмам.",
-        "Пара розкручує вал до 256 об/хв. Під’єднай редуктор Create, щоб передати обертання механізмам."
+        "Assembled rotor and stator. Magnetic rotation supplies kinetic energy to Create machinery.",
+        "Собранные ротор и статор. Магнитное вращение передаёт кинетическую энергию механизмам Create.",
+        "Зібрані ротор і статор. Магнітне обертання передає кінетичну енергію механізмам Create."
       ],
-      "icon": "thumbs/2.png"
-    },
-    {
-      "id": 3,
-      "name": [
-        "Cooling tower",
-        "Градирня",
-        "Градирня"
-      ],
-      "detail": [
-        "Air enters through openings at the base. Tilt the tower to see the fan at the top.",
-        "Воздух поступает через проёмы у основания. Наклони модель, чтобы увидеть вентилятор наверху.",
-        "Повітря надходить крізь отвори в основі. Нахили модель, щоб побачити вентилятор угорі."
-      ],
-      "icon": "thumbs/3.png"
-    },
-    {
-      "id": 4,
-      "name": [
-        "Fuel crane",
-        "Загрузочный кран",
-        "Завантажувальний кран"
-      ],
-      "detail": [
-        "Move the bridge and trolley, then lower the VVER fuel assembly with the crane hook.",
-        "Переместите мост и тележку, затем опустите крюком крана ТВЭЛ ВВЭР.",
-        "Перемістіть міст і візок, а потім опустіть гаком крана ТВЕЛ ВВЕР."
-      ],
-      "icon": "thumbs/4.png",
-      "hidden": true,
-      "camera": [
-        0.15,
-        0.2,
-        1.1
-      ]
-    },
-    {
-      "id": 5,
-      "name": [
-        "Turbine generator",
-        "Турбогенератор",
-        "Турбогенератор"
-      ],
-      "detail": [
-        "A shaft-driven generator transfers turbine power to Create's electrical network.",
-        "Генератор с приводом от вала передаёт энергию турбины в электрическую сеть Create.",
-        "Генератор із приводом від вала передає енергію турбіни в електричну мережу Create."
-      ],
-      "icon": "thumbs/5.png",
-      "camera": [
-        2.35,
-        0.36,
-        1
-      ]
-    },
-    {
-      "id": 6,
-      "name": [
-        "Power retranslator",
-        "Ретранслятор энергии",
-        "Ретранслятор енергії"
-      ],
-      "detail": [
-        "A three-block relay assembly with its original casing, connectors and glass details.",
-        "Трёхблочный узел с исходным корпусом, разъёмами и стеклянными деталями.",
-        "Триблоковий вузол з оригінальним корпусом, роз’ємами та скляними деталями."
-      ],
-      "icon": "thumbs/6.png",
-      "camera": [
-        2.4,
-        0.38,
-        1
-      ],
+      "icon": "thumbs/dynamo.png",
       "hidden": false
     },
     {
-      "id": 7,
+      "id": 23,
       "name": [
-        "TVEL container",
-        "Контейнер для ТВС",
-        "Контейнер для ТВЕЛ"
+        "Flywheel",
+        "Маховик",
+        "Маховик"
       ],
       "detail": [
-        "TVEL container, using for utilisation fuel rod, or updating.",
-        "Контейнер для ТВС, чтобы утилизировать либо обновить топливо.",
-        "Контейнер для ТВС за оновленою моделлю Blockbench та оригінальною текстурою."
+        "Industrial flywheel with a mechanical transmission for water-powered machinery.",
+        "Промышленный маховик с механической передачей для водяных установок.",
+        "Промисловий маховик з механічною передачею для водяних установок."
       ],
-      "icon": "thumbs/7.png",
-      "camera": [
-        2.45,
-        0.2,
-        1
-      ]
+      "icon": "thumbs/flywheel.png",
+      "hidden": false
     },
     {
-      "id": 8,
+      "id": 24,
       "name": [
-        "VVER fuel assembly",
-        "Топливная сборка ВВЭР",
-        "Паливна збірка ВВЕР"
+        "Geothermal station",
+        "Геотермальная станция",
+        "Геотермальна станція"
       ],
       "detail": [
-        "A five-block fuel assembly made from the VVER V4 bottom, middle and top models.",
-        "Пятиблочная топливная сборка из нижней, средней и верхней моделей ВВЭР.",
-        "П'ятиблокова паливна збірка з нижньої, середньої та верхньої моделей ВВЕР V4."
+        "A modular station that uses surrounding heat to supply steam to the energy network.",
+        "Мультиблочная станция использует окружающее тепло для получения пара.",
+        "Мультиблокова станція використовує навколишнє тепло для отримання пари."
       ],
-      "icon": "thumbs/8.png",
-      "camera": [
-        2.45,
-        0.42,
-        1
-      ]
+      "icon": "thumbs/geothermal.png",
+      "hidden": false
     },
     {
-      "id": 9,
+      "id": 25,
       "name": [
-        "RBMK fuel assembly",
-        "Топливная сборка РБМК",
-        "Паливна збірка РБМК"
+        "Solar panel",
+        "Солнечная панель",
+        "Сонячна панель"
       ],
       "detail": [
-        "A five-block fuel assembly made from the RBMK V4 bottom, middle and top models.",
-        "Пятиблочная топливная сборка из нижней, средней и верхней моделей РБМК.",
-        "П'ятиблокова паливна збірка з нижньої, середньої та верхньої моделей РБМК V4."
+        "A daylight-powered source for building distributed electrical installations.",
+        "Источник электроэнергии от дневного света для распределённых энергоустановок.",
+        "Джерело електроенергії від денного світла для розподілених енергоустановок."
       ],
-      "icon": "thumbs/9.png",
-      "camera": [
-        2.45,
-        0.42,
-        1
-      ]
+      "icon": "thumbs/solar.png",
+      "hidden": false
     },
     {
-      "id": 10,
+      "id": 26,
       "name": [
-        "P3 hazmat suit",
-        "Костюм химзащиты P3",
-        "Костюм хімзахисту P3"
+        "Hydro turbine",
+        "Гидротурбина",
+        "Гідротурбіна"
       ],
       "detail": [
-        "P3 hazmat armor with its respirator and filters attached to the suit.",
-        "Костюм химзащиты P3 с противогазом и фильтрами на самой броне.",
-        "Костюм хімзахисту P3 з протигазом і фільтрами на самій броні."
+        "A water-driven rotor transferring rotation through its shaft.",
+        "Ротор, который приводится в движение потоком воды и передаёт вращение через вал.",
+        "Ротор, який приводиться в рух потоком води та передає обертання через вал."
       ],
-      "icon": "thumbs/10.png",
-      "camera": [
-        0.75,
-        0.27,
-        1
-      ]
+      "icon": "thumbs/hydro.png",
+      "hidden": false
     },
     {
-      "id": 11,
+      "id": 27,
       "name": [
-        "Blast door",
-        "Гермодверь",
-        "Гермодвері"
+        "Thermoelectric generator",
+        "Термогенератор",
+        "Термогенератор"
       ],
       "detail": [
-        "Armored blast door with its locking wheel and bolts.",
-        "Бронированная гермодверь с запорным колесом и болтами.",
-        "Броньовані гермодвері із запірним колесом і болтами."
+        "A compact source of electricity using the temperature difference around the block.",
+        "Компактный источник электроэнергии, использующий разницу температур вокруг блока.",
+        "Компактне джерело електроенергії, що використовує різницю температур навколо блока."
       ],
-      "icon": "thumbs/11.png",
-      "camera": [
-        2.45,
-        0.28,
-        1
-      ]
+      "icon": "thumbs/thermo.png",
+      "hidden": false
     }
   ],
-  "revision": 25,
+  "revision": 26,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",
@@ -385,5 +293,12 @@
       "hidden": false
     }
   },
-  "journalMode": "auto"
+  "journalMode": "auto",
+  "sectionLabels": {
+    "gallery": [
+      "Power & industry",
+      "Энергетика и промышленность",
+      "Енергетика й промисловість"
+    ]
+  }
 }

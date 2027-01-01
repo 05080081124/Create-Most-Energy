@@ -35,9 +35,10 @@ async function imageFile(file){
 }
 function icons(p,item){
  const r=make(p,'div');r.className='picker';
- ['raw_uranium','uranium_fuel_rod','thumbs/0','thumbs/1','thumbs/2','thumbs/3','thumbs/4'].forEach((k,i)=>{
-  const url=k+'.png',b=btn(r,'',()=>change(()=>item.icon=url),item.icon===url?'chosen':'');
-  const im=make(b,'img');im.src=url;im.alt=['Уран','ТВЭЛ','ВВЭР','РБМК','Турбина','Градирня','Кран'][i];b.title=im.alt
+ const picks=[['raw_uranium.png','Уран'],['uranium_fuel_rod.png','ТВЭЛ'],['thumbs/0.png','ВВЭР'],['thumbs/2.png','Турбина'],...data.gallery.map(m=>[m.icon,m.name[1]])];
+ picks.forEach(([url,name])=>{
+  const b=btn(r,'',()=>change(()=>item.icon=url),item.icon===url?'chosen':'');
+  const im=make(b,'img');im.src=url;im.alt=name;b.title=name;
  });
  const file=make(make(p,'label','Своя иконка'),'input');file.type='file';file.accept='image/png,image/webp,image/jpeg';
  file.onchange=async()=>{try{const src=await imageFile(file.files[0]);change(()=>item.icon=src)}catch(e){note(e.message)}}
@@ -63,7 +64,7 @@ function render(){
   input(fields,'Игра',data,'game');input(fields,'Загрузчик',data,'loader');
   for(const [k,n,l] of [['lead','Приветствие',4],['what','Заголовок',2],['intro','Вступление',5],['story','Продолжение',12],['private','Подпись внизу',3]])input(fields,n,data[k],lang,l)
  }else if(current==='models'){
-  make(fields,'p','Выбери модель и поверни её на странице. Первый видимый объект откроется при загрузке.');
+  make(fields,'p','Выбери превью и измени ракурс на странице. Первый видимый объект откроется при загрузке.');
   const list=data.gallery;
   list.forEach((item,i)=>{
    let box=make(fields,'article'),top=actions(box,list,i,false);

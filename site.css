@@ -218,3 +218,7 @@ aside{padding:9px}#detail{padding:13px 5px 8px}
 @media(max-width:360px){.brand{font-size:13px}.tools{gap:7px}}
 
 footer .repo-heading{color:#f59a45}
+.preview-note{margin:12px 10px 4px;font-size:11px!important;color:#85898b;line-height:1.45;letter-spacing:.02em}
+.stage canvas{user-select:none;-webkit-user-select:none}
+@media(max-width:860px){#tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.preview-note{margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){.stage canvas{transition:none}}
