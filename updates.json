@@ -1,6 +1,32 @@
 {
-  "through": "2027-01-01T09:32:22Z",
+  "through": "2027-01-01T10:11:35Z",
   "entries": [
+    {
+      "date": "2027-01-01",
+      "title": [
+        "Larger lethal radius after a reactor meltdown",
+        "Увеличен смертельный радиус при аварии реактора",
+        "Збільшено смертельний радіус під час аварії реактора"
+      ],
+      "body": [
+        "When the reactor core melts down, the blast now kills players in Survival and mobs within 90 blocks horizontally. The previous lethal radius was 8 blocks.",
+        "При расплавлении активной зоны взрыв теперь убивает игроков в режиме выживания и мобов в радиусе 90 блоков по горизонтали. Раньше смертельный радиус составлял 8 блоков.",
+        "Коли активна зона плавиться, вибух тепер убиває гравців у режимі виживання та мобів у радіусі 90 блоків по горизонталі. Раніше смертельний радіус становив 8 блоків."
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": [
+        "Little Boy blast radius",
+        "Радиус взрыва Little Boy",
+        "Радіус вибуху Little Boy"
+      ],
+      "body": [
+        "The lethal radius of a standard Little Boy charge has increased from 65 to 90 blocks. For the compact version, it’s now 45 blocks.",
+        "Радиус смертельного поражения обычного заряда Little Boy вырос с 65 до 90 блоков. У компактной версии он теперь составляет 45 блоков.",
+        "Радіус смертельного ураження звичайного заряду Little Boy зріс із 65 до 90 блоків. У компактної версії він тепер становить 45 блоків."
+      ]
+    },
     {
       "date": "2027-01-01",
       "title": [
