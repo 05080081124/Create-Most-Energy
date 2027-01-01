@@ -1,23 +1,36 @@
-// Public gallery: only pre-rendered, watermarked raster views are delivered.
-// Original meshes, UVs and texture atlases are never requested by this viewer.
+// Public gallery serves only lossless pre-rendered views, not game assets.
 const view=document.querySelector('canvas'),ctx=view.getContext('2d');
-const frames=Object.freeze({20:'gas',21:'ore',22:'dynamo',23:'flywheel',24:'geothermal',25:'solar',26:'hydro',27:'thermo'});
-const TILE=448,COLS=4,ANGLES=12;
-let scene=null,model=20,yaw=0,pitch=.4,zoom=1,request=0,drag=null,token=0;
+const frames=Object.freeze({0:'p',1:'r',20:'gas',21:'ore',22:'dynamo',23:'flywheel',24:'geothermal',25:'solar',26:'hydro',27:'thermo'});
+const TILE=960,COLS=2,ANGLES=12,PER_SHEET=4,VERSION=27;
+let scene=null,model=0,yaw=0,pitch=.4,zoom=1,request=0,drag=null,token=0,wanted=-1,displayed=-1,activeModel=-1;
 const cache=new Map(),message=document.querySelector('#status');
-async function showModel(i){
- model=i;const seq=++token;scene=null;message.hidden=false;message.textContent='•••';view.style.opacity=0;
- try {
-  const key=frames[i];if(!key)throw Error('Unknown preview');
-  if(!cache.has(i)){
-   const img=new Image();img.src='previews/'+key+'.webp?v=26';
-   const pending=img.decode().then(()=>img).catch(e=>{cache.delete(i);throw e});
-   cache.set(i,pending);
-  }
-  const loaded=await cache.get(i);if(seq!==token)return;
-  if(loaded.width!==TILE*COLS||loaded.height!==TILE*6)throw Error('Unexpected preview size');
-  scene=loaded;resetView();message.hidden=true;view.style.opacity=1;
- }catch(e){if(seq!==token)return;console.error(e);message.textContent=language===1?'Не удалось загрузить превью':language===2?'Не вдалося завантажити прев’ю':'Unable to load preview'}
+const limit=()=>innerWidth<700?4:8;
+function sheetFor(id,group){
+ const name=frames[id];if(!name)return Promise.reject(Error('Unknown preview'));
+ const key=name+'-'+group;
+ if(cache.has(key)){const item=cache.get(key);cache.delete(key);cache.set(key,item);return item}
+ const img=new Image();img.src='previews/'+key+'.webp?v='+VERSION;
+ const item=img.decode().then(()=>{if(img.width!==TILE*2||img.height!==TILE*2)throw Error('Unexpected preview size');return img}).catch(e=>{if(cache.get(key)===item)cache.delete(key);throw e});
+ cache.set(key,item);
+ while(cache.size>limit())cache.delete(cache.keys().next().value);
+ return item;
+}
+function index(){const angle=(Math.round(yaw/(Math.PI*2)*ANGLES)%ANGLES+ANGLES)%ANGLES;return (pitch>.59?1:0)*ANGLES+angle}
+function loadFrame(){
+ const i=index(),id=model,seq=token;
+ if(wanted===i&&activeModel===id){queue();return}
+ wanted=i;activeModel=id;
+ const group=Math.floor(i/PER_SHEET);
+ sheetFor(id,group).then(img=>{
+  if(seq!==token||wanted!==i)return;
+  scene=img;displayed=i;message.hidden=true;view.style.opacity=1;queue();
+  // Warm only adjacent groups of the currently viewed elevation.
+  const row=Math.floor(i/12)*3,g=group%3;
+  for(const neighbor of [row+(g+1)%3,row+(g+2)%3])sheetFor(id,neighbor).catch(()=>{});
+ }).catch(e=>{if(seq!==token||wanted!==i)return;console.error(e);wanted=-1;message.hidden=false;message.textContent=language===1?'Не удалось загрузить превью':language===2?'Не вдалося завантажити прев’ю':'Unable to load preview'});
+}
+function showModel(i){
+ model=i;token++;scene=null;displayed=-1;wanted=-1;activeModel=-1;message.hidden=false;message.textContent='•••';view.style.opacity=0;resetView();
 }
 function resetView(){
  yaw=0;pitch=.4;zoom=1;
@@ -25,18 +38,20 @@ function resetView(){
  if(Array.isArray(preset)&&preset.length===3&&preset.every(Number.isFinite)){
   [yaw,pitch,zoom]=preset;pitch=Math.min(.9,Math.max(.15,pitch));zoom=Math.min(1.5,Math.max(.65,zoom));
  }
- queue();
+ loadFrame();queue();
 }
 function queue(){cancelAnimationFrame(request);request=requestAnimationFrame(draw)}
 function draw(){
- if(!scene||!view.clientWidth||!view.clientHeight)return;
- const ratio=Math.min(devicePixelRatio||1,1.5,1300/view.clientWidth);
+ if(!scene||displayed<0||!view.clientWidth||!view.clientHeight)return;
+ const ratio=Math.min(devicePixelRatio||1,2,1920/view.clientWidth);
  const W=view.width=Math.round(view.clientWidth*ratio),H=view.height=Math.round(view.clientHeight*ratio);
- const angle=(Math.round(yaw/(Math.PI*2)*ANGLES)%ANGLES+ANGLES)%ANGLES,level=pitch>.59?1:0,i=level*ANGLES+angle;
- const size=Math.min(W,H)*zoom;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ const i=displayed%PER_SHEET;
+ const size=Math.min(W,H)*zoom;
+ // Never blur a preview when enlarging. Downscaling uses high quality filtering.
+ ctx.imageSmoothingEnabled=size<TILE;ctx.imageSmoothingQuality='high';
  ctx.clearRect(0,0,W,H);ctx.drawImage(scene,i%COLS*TILE,Math.floor(i/COLS)*TILE,TILE,TILE,(W-size)/2,(H-size)/2,size,size);
 }
-function turn(dx,dy){yaw-=dx;pitch=Math.max(.15,Math.min(.9,pitch+dy));queue()}
+function turn(dx,dy){yaw-=dx;pitch=Math.max(.15,Math.min(.9,pitch+dy));loadFrame()}
 function magnify(factor){zoom=Math.min(1.5,Math.max(.65,zoom*factor));queue()}
 view.addEventListener('pointerdown',e=>{if(e.button!==0)return;view.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};});
 view.addEventListener('pointermove',e=>{if(drag){turn((e.clientX-drag.x)*.012,(e.clientY-drag.y)*.012);drag={x:e.clientX,y:e.clientY}}});

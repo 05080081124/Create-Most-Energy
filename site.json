@@ -114,6 +114,36 @@
   ],
   "gallery": [
     {
+      "id": 0,
+      "name": [
+        "VVER reactor",
+        "Реактор ВВЭР",
+        "Реактор ВВЕР"
+      ],
+      "detail": [
+        "The assembled VVER reactor with its current casing, roof and external ports.",
+        "Собранный реактор ВВЭР с актуальным корпусом, крышей и внешними портами.",
+        "Зібраний реактор ВВЕР з актуальним корпусом, дахом і зовнішніми портами."
+      ],
+      "icon": "thumbs/0.png",
+      "hidden": false
+    },
+    {
+      "id": 1,
+      "name": [
+        "RBMK reactor",
+        "Реактор РБМК",
+        "Реактор РБМК"
+      ],
+      "detail": [
+        "The assembled RBMK reactor with its wide roof and current industrial casing.",
+        "Собранный реактор РБМК с широкой крышей и актуальным промышленным корпусом.",
+        "Зібраний реактор РБМК із широким дахом та актуальним промисловим корпусом."
+      ],
+      "icon": "thumbs/1.png",
+      "hidden": false
+    },
+    {
       "id": 20,
       "name": [
         "Gas extractor",
@@ -234,7 +264,7 @@
       "hidden": false
     }
   ],
-  "revision": 26,
+  "revision": 27,
   "journalOverrides": {
     "[\"2026-12-17\",\"Generators and power lines\"]": {
       "date": "2026-12-17",

@@ -35,7 +35,7 @@ async function imageFile(file){
 }
 function icons(p,item){
  const r=make(p,'div');r.className='picker';
- const picks=[['raw_uranium.png','Уран'],['uranium_fuel_rod.png','ТВЭЛ'],['thumbs/0.png','ВВЭР'],['thumbs/2.png','Турбина'],...data.gallery.map(m=>[m.icon,m.name[1]])];
+ const picks=[['raw_uranium.png','Уран'],['uranium_fuel_rod.png','ТВЭЛ'],['thumbs/2.png','Турбина'],...data.gallery.map(m=>[m.icon,m.name[1]])];
  picks.forEach(([url,name])=>{
   const b=btn(r,'',()=>change(()=>item.icon=url),item.icon===url?'chosen':'');
   const im=make(b,'img');im.src=url;im.alt=name;b.title=name;
