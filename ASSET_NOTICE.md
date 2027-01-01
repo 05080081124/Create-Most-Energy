@@ -1,7 +1,7 @@
 # Create: Most Energy — gallery assets
 
-The files in `previews/` and the new equipment thumbnails are flattened,
-watermarked illustrations of the mod's equipment, provided for viewing this
+The files in `previews/` and the new equipment thumbnails are flattened
+illustrations of the mod's equipment, provided for viewing this
 website. Original model geometry, UV data, Blockbench projects and texture
 atlases are not part of this website publication.
 

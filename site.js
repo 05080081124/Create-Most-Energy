@@ -27,7 +27,6 @@ const labels={
  updates:['Development log','Журнал изменений','Журнал змін'],next:["What’s next",'Что дальше','Що далі'],
  repo:['Mod repository','Репозиторий мода','Репозиторій мода'],open:['Open repository','Открыть репозиторий','Відкрити репозиторій'],back:['Back to top ↑','Наверх ↑','Нагору ↑'],
  drag:['Drag to change view','Потяни для смены ракурса','Потягни для зміни ракурсу'],
- previewNote:['24 HD views · © Create: Most Energy','24 HD-ракурса · © Create: Most Energy','24 HD-ракурси · © Create: Most Energy'],
  plus:['Zoom in','Приблизить','Наблизити'],minus:['Zoom out','Отдалить','Віддалити'],reset:['Reset view','Сбросить вид','Скинути вигляд'],
 }; 
 const visible=()=>content.gallery.filter(m=>!m.hidden);
